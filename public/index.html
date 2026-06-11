@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NMS Bot Dashboard</title>
+    <title>Telegram Group to WhatsApp Forwarder</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <div class="background-elements">
         <div class="blob blob-1"></div>
@@ -15,7 +17,7 @@
 
     <div class="container glass-panel">
         <header>
-            <h1>NMS WA Bot Config</h1>
+            <h1>Telegram Group to WhatsApp Forwarder</h1>
             <p>Konfigurasi Telegram Group ke WhatsApp Forwarder</p>
         </header>
 
@@ -41,7 +43,7 @@
             <div class="status-section">
                 <h2>Status WhatsApp</h2>
                 <div class="status-badge" id="waStatus">Memeriksa status...</div>
-                
+
                 <div class="qr-container" id="qrContainer">
                     <div class="qr-placeholder">
                         <p>Menunggu QR Code...</p>
@@ -50,7 +52,8 @@
                 </div>
 
                 <div class="logout-section">
-                    <p class="help-text">Jika nomor terhapus di aplikasi WhatsApp, klik logout untuk mereset sesi dan mendapat QR baru.</p>
+                    <p class="help-text">Jika nomor terhapus di aplikasi WhatsApp, klik logout untuk mereset sesi dan
+                        mendapat QR baru.</p>
                     <button id="logoutBtn" class="btn danger-btn">Logout / Reset Sesi</button>
                 </div>
             </div>
@@ -61,7 +64,10 @@
             <h2>Monitor Aktivitas & Test</h2>
             <div class="monitor-container">
                 <div class="node-icon telegram-node" id="tgNode">
-                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.94-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.37.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .24z"/></svg>
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.94-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.37.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .24z" />
+                    </svg>
                     <span>Telegram Group</span>
                 </div>
                 <div class="flow-line" id="flowLine">
@@ -69,7 +75,10 @@
                     <div class="flow-status" id="flowStatus">Menunggu Pesan...</div>
                 </div>
                 <div class="node-icon whatsapp-node" id="waNode">
-                    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.12 8.12 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.44 0-2.85-.38-4.09-1.11l-.29-.17-3.05.8.81-2.97-.19-.3a8.212 8.212 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.23-8.24zm-3.53 4.75c-.19 0-.41.07-.63.29-.21.23-.82.8-.82 1.96 0 1.16.84 2.27.96 2.43.12.16 1.66 2.54 4.02 3.56.57.24 1.01.38 1.35.49.57.18 1.08.15 1.48.09.45-.07 1.38-.56 1.57-1.11.19-.55.19-1.02.13-1.11-.06-.09-.22-.16-.47-.29-.25-.12-1.48-.73-1.71-.81-.23-.08-.4-.12-.56.12-.17.25-.66.82-.81.99-.15.17-.31.19-.56.07-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.5-.4-.42-.56-.43z"/></svg>
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor"
+                            d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.12 8.12 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24-1.44 0-2.85-.38-4.09-1.11l-.29-.17-3.05.8.81-2.97-.19-.3a8.212 8.212 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.23-8.24zm-3.53 4.75c-.19 0-.41.07-.63.29-.21.23-.82.8-.82 1.96 0 1.16.84 2.27.96 2.43.12.16 1.66 2.54 4.02 3.56.57.24 1.01.38 1.35.49.57.18 1.08.15 1.48.09.45-.07 1.38-.56 1.57-1.11.19-.55.19-1.02.13-1.11-.06-.09-.22-.16-.47-.29-.25-.12-1.48-.73-1.71-.81-.23-.08-.4-.12-.56.12-.17.25-.66.82-.81.99-.15.17-.31.19-.56.07-.25-.13-1.07-.39-2.03-1.25-.75-.67-1.26-1.5-1.41-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.5-.4-.42-.56-.43z" />
+                    </svg>
                     <span>WhatsApp</span>
                 </div>
             </div>
@@ -82,4 +91,5 @@
     <script src="/socket.io/socket.io.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>
