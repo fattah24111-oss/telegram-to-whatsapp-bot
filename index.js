@@ -161,7 +161,7 @@ if (TG_TOKEN && TG_TOKEN !== '1234567890:ABCdefGhIJKlmNoPQRsTUVwxyZ') {
                 // Emit event ke dashboard (menyertakan nama grup)
                 io.emit('forward_start', { sender, group: groupTitle, text });
 
-                const forwardedMessage = `*TIKET INFO (GRUP: ${groupTitle})*\nPengirim: @${sender}\nPesan: \n${text}`;
+                const forwardedMessage = `*${groupTitle}*\nPengirim: @${sender}\n${text}`;
 
                 if (sock && waStatus === 'connected') {
                     let waJid = WA_TARGET_NUMBER;
