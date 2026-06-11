@@ -144,7 +144,7 @@ socket.on('forward_start', (data) => {
     tgNode.classList.add('active');
     flowLine.classList.add('active');
     flowStatus.className = 'flow-status active';
-    flowStatus.textContent = `Mengalihkan pesan dari @${data.sender || 'User'}...`;
+    flowStatus.textContent = `Pesan dari Grup "${data.group || 'Telegram'}" (@${data.sender || 'User'})...`;
 });
 
 socket.on('forward_end', (data) => {

@@ -50,7 +50,7 @@ const writeEnv = (configs) => {
     if (fs.existsSync(envPath)) {
         content = fs.readFileSync(envPath, 'utf8');
     }
-    
+
     let lines = content.split('\n');
     Object.keys(configs).forEach(key => {
         const val = configs[key];
@@ -93,7 +93,7 @@ app.post('/api/config', (req, res) => {
     }
     writeEnv({ TG_TOKEN, WA_TARGET_NUMBER });
     res.json({ success: true });
-    
+
     console.log('Konfigurasi diperbarui, me-restart server...');
     setTimeout(() => {
         process.exit(0);
@@ -114,16 +114,16 @@ app.post('/api/test', async (req, res) => {
     if (!WA_TARGET_NUMBER) {
         return res.status(400).json({ success: false, error: 'Nomor WhatsApp target belum diatur' });
     }
-    
+
     let waJid = WA_TARGET_NUMBER;
     if (waJid.endsWith('@c.us')) {
         waJid = waJid.replace('@c.us', '@s.whatsapp.net');
     }
-    
+
     try {
         const timestamp = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
-        await sock.sendMessage(waJid, { 
-            text: `🤖 *Uji Coba Bot Telegram-to-WhatsApp*\n\nStatus: Aktif ✓\nWhatsApp: Terhubung\nWaktu: ${timestamp}\n\nAplikasi Anda berjalan dengan baik di background.` 
+        await sock.sendMessage(waJid, {
+            text: `🤖 *Uji Coba Bot Telegram-to-WhatsApp*\n\nStatus: Aktif ✓\nWhatsApp: Terhubung\nWaktu: ${timestamp}\n\nAplikasi Anda berjalan dengan baik di background.`
         });
         res.json({ success: true });
     } catch (err) {
@@ -137,30 +137,41 @@ let bot = null;
 if (TG_TOKEN && TG_TOKEN !== '1234567890:ABCdefGhIJKlmNoPQRsTUVwxyZ') {
     try {
         bot = new Telegraf(TG_TOKEN);
-        
+
         bot.start((ctx) => {
             ctx.reply('Halo! Saya adalah bot Telegram ke WhatsApp Forwarder.');
         });
 
         bot.on('message', async (ctx) => {
+            const chatType = ctx.chat.type;
+            const isGroup = chatType === 'group' || chatType === 'supergroup';
+
+            if (!isGroup) {
+                if (ctx.message.text && !ctx.message.text.startsWith('/')) {
+                    ctx.reply('Halo! Saya adalah bot Telegram Group ke WhatsApp Forwarder.\n\nSaya hanya meneruskan pesan dari grup Telegram. Silakan tambahkan saya ke grup Anda dan pastikan Privacy Mode dinonaktifkan agar saya bisa membaca pesan.');
+                }
+                return;
+            }
+
             const sender = ctx.from.username || ctx.from.first_name || 'Seseorang';
+            const groupTitle = ctx.chat.title || 'Grup Telegram';
             const text = ctx.message.text;
 
             if (text) {
-                // Emit event ke dashboard
-                io.emit('forward_start', { sender, text });
-                
-                const forwardedMessage = `*Pesan dari Telegram*\nPengirim: @${sender}\nPesan: ${text}`;
-                
+                // Emit event ke dashboard (menyertakan nama grup)
+                io.emit('forward_start', { sender, group: groupTitle, text });
+
+                const forwardedMessage = `*TIKET INFO (GRUP: ${groupTitle})*\nPengirim: @${sender}\nPesan: \n${text}`;
+
                 if (sock && waStatus === 'connected') {
                     let waJid = WA_TARGET_NUMBER;
                     if (waJid.endsWith('@c.us')) {
                         waJid = waJid.replace('@c.us', '@s.whatsapp.net');
                     }
-                    
+
                     try {
                         await sock.sendMessage(waJid, { text: forwardedMessage });
-                        console.log(`[SUKSES] Pesan dari Telegram (${sender}) diteruskan ke WA.`);
+                        console.log(`[SUKSES] Pesan dari grup Telegram "${groupTitle}" (${sender}) diteruskan ke WA.`);
                         ctx.reply('Pesan berhasil diteruskan ke WhatsApp ✓');
                         io.emit('forward_end', { success: true });
                     } catch (err) {
@@ -192,7 +203,7 @@ if (TG_TOKEN && TG_TOKEN !== '1234567890:ABCdefGhIJKlmNoPQRsTUVwxyZ') {
 // Setup Baileys WhatsApp Client
 async function connectToWhatsApp() {
     const { state, saveCreds } = await useMultiFileAuthState(path.join(__dirname, 'auth_info'));
-    
+
     waStatus = 'connecting';
     io.emit('status', waStatus);
 

@@ -1,21 +1,26 @@
-# Telegram to WhatsApp Bot Forwarder
+# Telegram Group to WhatsApp Forwarder
 
-Aplikasi ringan berbasis Node.js yang meneruskan pesan dari Telegram Bot langsung ke nomor WhatsApp Pribadi atau Grup menggunakan `@whiskeysockets/baileys` yang efisien.
+Aplikasi ringan berbasis Node.js yang khusus didesain untuk **meneruskan chat dari grup Telegram** ke nomor WhatsApp Pribadi atau Grup menggunakan `@whiskeysockets/baileys` yang efisien.
 
 Aplikasi ini dilengkapi dengan **Web Dashboard** untuk mempermudah konfigurasi token dan monitoring status forwarding secara real-time.
+
+> [!IMPORTANT]
+> **Bot Telegram Anda harus berada di dalam grup Telegram dan `Privacy Mode` harus di-disable via @BotFather agar bot bisa membaca semua pesan.**
 
 ## Fitur
 - 🚀 Ringan dan cepat (tanpa menggunakan browser Puppeteer yang berat).
 - ⚙️ Dashboard konfigurasi berbasis web (Port 1990).
 - 📲 QR Code otomatis muncul di web dashboard.
-- ✨ Real-time forwarding animation di dashboard (melihat data mengalir secara visual).
+- ✨ Real-time forwarding animation di dashboard (melihat pesan dari grup mengalir secara visual).
 - ✅ Tombol Test Bot untuk menguji koneksi WhatsApp langsung dari web.
+- 🔒 Filter Otomatis: Hanya meneruskan pesan yang dikirim dari grup/supergrup, mengabaikan chat pribadi.
 - 🔄 Auto-restart dan handal menangani sesi terputus/logout.
 
 ## Prasyarat
 - Server Linux (Ubuntu/Debian) atau Windows.
 - Node.js versi 18 atau 20.
-- Akun Telegram (untuk membuat bot via [@BotFather](https://t.me/botfather)).
+- Akun Telegram (buat bot via [@BotFather](https://t.me/botfather), lalu **matikan Group Privacy** menggunakan perintah `/setprivacy` -> Disable).
+- Masukkan Bot ke dalam Grup Telegram yang ingin Anda forward.
 - Nomor WhatsApp aktif.
 
 ## Cara Install dan Deploy di Server Ubuntu
